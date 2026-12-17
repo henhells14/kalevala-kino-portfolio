@@ -1,0 +1,167 @@
+<?php
+session_start();
+
+// Jos käyttäjä ei ole kirjautunut, ohjataan kirjautumissivulle
+if (!isset($_SESSION["user_id"])) {
+    header("Location: ../07-kirjautuminen/kirjautuminen.php");
+    exit();
+}
+
+// Haetaan etunimi istunnosta
+$firstname = $_SESSION["firstname"];
+?>
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalevala Kino - Etusivu</title>
+    <link rel="stylesheet" href="05-styles.css"> <!-- Tyylitiedosto paikallinen -->
+    <link rel="stylesheet" href="../../resources/css/styles.css">
+    <!--Google Fonts: Pirata One ja Roboto-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!--Favicon iconi selaimeen-->
+    <link rel="apple-touch-icon" sizes="180x180" href="../../resources/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../resources/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../resources/favicon-16x16.png">
+    <link rel="manifest" href="../../resources/site.webmanifest">      
+
+</head>
+
+<body>
+
+<?php include '../../includes/header.php'; ?>
+
+<!--Sisältö-->
+    <section class="hero">
+        <img src="kuvat/Kauhu3.png" alt="Kauhu Banner">
+    </section>
+    
+                
+        <section class="about">
+            <h1>Kalevala Kino</h1>
+            <div class="about-content" id="about-content">
+                <p>
+                  <?php echo htmlspecialchars($firstname); ?>!  Tervetuloa Kalevala Kinoon! Olemme viihtyisä ja moderni elokuvateatteri, joka tarjoaa ensiluokkaisia elokuvaelämyksiä kaiken ikäisille. Meidän missionamme on tuoda uusimmat elokuvat ja klassikot meidän upeille ja yksilöllisille valkokankaille rentouttavassa ympäristössä.
+                    <br>Pienet teatterisalimme luovat yksilöllisen kokemuksen ja jokainen löytää varmasti oman kivan salin siivittämään upeaan elokuvakokemukseen. Saliimme voit tilata leffaeväät ennakkoo ja meillä myös A-oikeudet.<br>Sijaitsemme keskeisellä paikalla, ja meille on helppo saapua niin julkisilla kuin omalla autolla, myös pyöräparkki löytyy ihan oven vierestä.
+                </p>
+                <a href="../02-elokuvat/varaus.php" class="button">Osta liput</a>
+
+                    </div>
+                    <!-- Teatterikuvat -->
+                    <div class="theatre">
+                        <img src="kuvat/Teatterikuva_1.png" alt="Teatterikuva 1">
+                        <img src="kuvat/Teatterikuva_2.png" alt="Teatterikuva 2">
+                        <img src="kuvat/Teatterikuva_3.png" alt="Teatterikuva 3">
+                        <img src="kuvat/Teatterikuva_4.png" alt="Teatterikuva 4">
+                    </div>
+        </section>
+                
+
+        <section class="contact-info">
+                    <div class="address" id="address">
+                        <h2>Yhteystiedot:</h2>
+                        <p>OSOITE: Taitotalo, Valimotie 8<br>00380 Helsinki</p>
+                        <p>Puh. 045 xxxxxxx</p>
+                        <h3>Löydät meidät somesta</h3>
+                        <div class="social-icons">
+                            <a href="https://www.tiktok.com" class="social-icon tiktok" target="_blank" rel="noopener">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="https://www.instagram.com" class="social-icon instagram" target="_blank" rel="noopener">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com" class="social-icon facebook" target="_blank" rel="noopener">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://www.youtube.com" class="social-icon youtube" target="_blank" rel="noopener">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <div class="map">
+                        <h3>Sijaintimme</h3>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4856.357293126658!2d24.875651271561775!3d60.217713251349934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x468df61be3eef617%3A0x8cd35ad3c0ffb57a!2sTaitotalo!5e1!3m2!1sfi!2sfi!4v1730289158037!5m2!1sfi!2sfi"
+                                width="800" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+        </section>
+                
+                
+        <section class="movies">
+                    <h2><?php echo htmlspecialchars($firstname); ?>! Ohjelmistossa nyt:</h2>
+                    <div class="movie-grid">
+                        <!-- Esimerkki yhdestä elokuvasta-->
+                        <div class="movie-card">
+                            <img src="kuvat/movie5.png" width="80%" height="85%" alt="Somme">
+                            <button class="movie-button" onclick="window.location.href='../02-elokuvat/varaus.php'">Varaa liput</button>
+                            <h3>The Battle of the Somme</h3>
+                            <p>Genre: Horror</p>
+                            <span class="tag">Uutta tuotantoa ohjaajalegenda Alfred Hichcockilta.</span>
+                        </div>
+                        <!-- Elokuvakortti 2-->
+                        <div class="movie-card">
+                            <img src="kuvat/movie3.png" width="80%" height="85%" alt="The Sea">
+                            <button class="movie-button" onclick="window.location.href='../02-elokuvat/varaus.php'">Varaa liput</button>
+                            <h3>The Sea</h3>
+                            <p>Genre: Action</p>
+                            <span class="tag">Uutta tuotantoa Renny Harlinilta</span>
+                        </div>
+                        <!-- Elokuvakortti 3-->
+                        <div class="movie-card">
+                            <img src="kuvat/movie4.png" width="80%" height="85%" alt="The Swords">
+                            <button class="movie-button" onclick="window.location.href='../02-elokuvat/varaus.php'">Varaa liput</button>
+                            <h3>The Swords</h3>
+                            <p>Genre: Action</p>
+                            <span class="tag">New Release</span>
+                        </div>
+                    </div>
+        </section>            
+        <section class="food-carousel">
+                        <h2>Valitse ateria:</h2>
+                        <div class="carousel-container">
+                            <button class="carousel-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+                            <div class="carousel-slides">
+                                <!-- Ateriavaihtoehto 1 -->
+                                <div class="slide">
+                                    <img src="kuvat/Popcorn.jpg" alt="Ateria 1">
+                                    <h3>Pockorn pesä</h3>
+                                    <p>Hinta: 10,50€</p>
+                                    <button class="reserve-btn" onclick="reserveMeal('Pockorn pesä')">Varaa</button>
+                                </div>
+                                <!-- Ateriavaihtoehto 2 -->
+                                <div class="slide">
+                                    <img src="kuvat/snack.jpg" alt="Ateria 2">
+                                    <h3>Snacki combo</h3>
+                                    <p>Hinta: 18,00€</p>
+                                    <button class="reserve-btn" onclick="reserveMeal('Snacki combo')">Varaa</button>
+                                </div>
+                                <!-- Ateriavaihtoehto 3 -->
+                                <div class="slide">
+                                    <img src="kuvat/drink.jpg" alt="Ateria 3">
+                                    <h3>Cocktail kokoelma</h3>
+                                    <p>Hinta: 12,00€</p>
+                                    <button class="reserve-btn" onclick="reserveMeal('Cocktail kokoelma')">Varaa</button>
+                                </div>
+                            </div>
+                            <button class="carousel-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+                        </div>
+            </section>
+                     
+
+ <!--Footer-->
+<?php include '../../includes/footer.php'; ?>
+
+  
+
+    <!--JavaScript-->
+    <script src="../../resources/javascript/javascript-shared.js" defer></script>
+    <script src="javascript-page-5.js" defer></script>
+
+</body>
+</html>
